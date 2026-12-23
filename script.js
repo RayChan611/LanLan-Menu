@@ -192,13 +192,14 @@ function cardTemplate(recipe, index) {
   const isFavorite = favoriteIds.has(recipe.id);
   const safeTitle = escapeHtml(recipe.title);
   const safeImage = escapeHtml(`${recipe.image}?v=${IMAGE_VERSION}`);
+  const safeImageAlt = escapeHtml(recipe.imageAlt ?? `${recipe.title}的菜谱照片`);
 
   return `
     <article class="recipe-card card-enter" data-category="${escapeHtml(recipe.category)}" data-recipe-id="${escapeHtml(recipe.id)}">
       <figure class="card-media">
         <img
           src="${safeImage}"
-          alt="${safeTitle}的菜谱照片"
+          alt="${safeImageAlt}"
           width="1200"
           height="800"
           loading="${index < 2 ? "eager" : "lazy"}"
@@ -312,7 +313,7 @@ function openModal(recipe, trigger) {
   const modalImage = document.getElementById("modalImage");
   modalHeader.dataset.category = recipe.category;
   modalImage.src = `${recipe.image}?v=${IMAGE_VERSION}`;
-  modalImage.alt = `${recipe.title}的菜谱照片`;
+  modalImage.alt = recipe.imageAlt ?? `${recipe.title}的菜谱照片`;
   document.getElementById("modalCategory").textContent = [recipe.categoryLabel, ...(recipe.tags || [])].join(" · ");
   document.getElementById("modalTitle").textContent = recipe.title;
   document.getElementById("modalDescription").textContent = recipe.desc;
